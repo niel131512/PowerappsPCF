@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><manifest><control namespace="Keystone" constructor="UniversalPopup" version="1.0.0" display-name-key="Universal Popup" description-key="Universal Popup" control-type="standard"><external-service-usage enabled="false"/><property name="PopupType" display-name-key="PopupType" description-key="PopupType" of-type="SingleLine.Text" usage="input" required="false"/>
+<property name="PopupTitle" display-name-key="PopupTitle" description-key="PopupTitle" of-type="SingleLine.Text" usage="input" required="false"/>
+<property name="PopupDescription" display-name-key="PopupDescription" description-key="PopupDescription" of-type="SingleLine.Text" usage="input" required="false"/>
+<property name="PopupDataJSON" display-name-key="PopupDataJSON" description-key="PopupDataJSON" of-type="SingleLine.Text" usage="input" required="false"/>
+<property name="DefaultValueJSON" display-name-key="DefaultValueJSON" description-key="DefaultValueJSON" of-type="SingleLine.Text" usage="input" required="false"/>
+<property name="StyleJSON" display-name-key="StyleJSON" description-key="StyleJSON" of-type="SingleLine.Text" usage="input" required="false"/>
+<property name="ConfigurationJSON" display-name-key="ConfigurationJSON" description-key="ConfigurationJSON" of-type="SingleLine.Text" usage="input" required="false"/>
+<property name="RequestID" display-name-key="RequestID" description-key="RequestID" of-type="SingleLine.Text" usage="input" required="false"/>
+<property name="SourceID" display-name-key="SourceID" description-key="SourceID" of-type="SingleLine.Text" usage="input" required="false"/>
+<property name="ErrorMessage" display-name-key="ErrorMessage" description-key="ErrorMessage" of-type="SingleLine.Text" usage="input" required="false"/><property name="IsOpen" display-name-key="IsOpen" description-key="IsOpen" of-type="TwoOptions" usage="input" required="false"/>
+<property name="IsDarkMode" display-name-key="IsDarkMode" description-key="IsDarkMode" of-type="TwoOptions" usage="input" required="false"/>
+<property name="IsLoading" display-name-key="IsLoading" description-key="IsLoading" of-type="TwoOptions" usage="input" required="false"/><property name="SelectedValue" display-name-key="SelectedValue" description-key="SelectedValue" of-type="SingleLine.Text" usage="output" required="false"/>
+<property name="SelectedLabel" display-name-key="SelectedLabel" description-key="SelectedLabel" of-type="SingleLine.Text" usage="output" required="false"/>
+<property name="SelectedValuesJSON" display-name-key="SelectedValuesJSON" description-key="SelectedValuesJSON" of-type="SingleLine.Text" usage="output" required="false"/>
+<property name="ResultJSON" display-name-key="ResultJSON" description-key="ResultJSON" of-type="SingleLine.Text" usage="output" required="false"/>
+<property name="ActionType" display-name-key="ActionType" description-key="ActionType" of-type="SingleLine.Text" usage="output" required="false"/>
+<property name="ActionSequence" display-name-key="ActionSequence" description-key="ActionSequence" of-type="SingleLine.Text" usage="output" required="false"/>
+<property name="ResponseRequestID" display-name-key="ResponseRequestID" description-key="ResponseRequestID" of-type="SingleLine.Text" usage="output" required="false"/>
+<property name="ResponseSourceID" display-name-key="ResponseSourceID" description-key="ResponseSourceID" of-type="SingleLine.Text" usage="output" required="false"/><resources><code path="index.ts" order="1"/><css path="popup.css" order="1"/></resources><feature-usage/></control></manifest>
