@@ -1,0 +1,48 @@
+name: Build Universal Popup
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'UniversalPopup/**'
+      - '.github/workflows/build-universal-popup.yml'
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Install PAC
+        run: dotnet tool install --global Microsoft.PowerApps.CLI.Tool
+      - name: Initialize and build PCF
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory PopupBuild
+          Set-Location PopupBuild
+          pac pcf init --namespace Keystone --name UniversalPopup --template field --run-npm-install
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item ../UniversalPopup/src/* ./UniversalPopup/ -Force
+          npm run build -- --buildMode production
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Package solution
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory PopupSolution
+          Set-Location PopupSolution
+          pac solution init --publisher-name SyaznielIsmail --publisher-prefix ks
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pac solution add-reference --path ../PopupBuild
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build -c Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UniversalPopup-solution
+          path: PopupSolution/bin/Release/*.zip
+          if-no-files-found: error
